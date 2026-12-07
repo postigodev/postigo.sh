@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const expectedModules = [
   'hero',
-  'projects',
+  'software & tools',
   'writings',
   'github activity',
   'profile card',
@@ -22,8 +22,10 @@ test('renders the preview-native twelve-module homepage without the desktop shel
   await expect(page.locator('[data-site-module]')).toHaveCount(12);
   await expect(page.locator('[data-module-title]')).toHaveText(expectedModules);
   await expect(page.locator('.desktop-shell')).toHaveCount(0);
-  await expect(page.getByRole('heading', { level: 1, name: 'Software Engineer' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Undergraduate Researcher' })).toBeVisible();
   await expect(page.locator('[data-home-surface] h1')).toHaveCount(1);
+  await expect(page.locator('.site-footer a[href="https://archive.postigo.sh"]')).toBeVisible();
+  await expect(page.locator('#welcome .hero-action')).toHaveAttribute('href', 'https://github.com/postigodev/hwang2026-reproduction');
   await expect(page.locator('html')).toHaveCSS('font-family', /Tahoma/);
 });
 
@@ -63,8 +65,8 @@ test('exposes one semantic ticker message to assistive technology', async ({ pag
   await page.goto('/');
 
   const accessibleTicker = page.locator('p.ticker-window .sr-only');
-  await expect(accessibleTicker).toContainText('Software Engineer');
-  await expect(accessibleTicker).toContainText('I build reliable software for real workflows');
+  await expect(accessibleTicker).toContainText('Undergraduate Researcher');
+  await expect(accessibleTicker).toContainText('I study how people interpret social cues');
   await expect(page.locator('.ticker-window')).not.toHaveAttribute('aria-label');
 });
 

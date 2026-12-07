@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/github",
+      "destination": "https://github.com/postigodev",
+      "permanent": false
+    },
+    {
+      "source": "/linkedin",
+      "destination": "https://www.linkedin.com/in/postigo/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/knox",
+      "destination": "/knox/index.html"
+    },
+    {
+      "source": "/knox/",
+      "destination": "/knox/index.html"
+    }
+  ]
+}

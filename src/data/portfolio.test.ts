@@ -9,7 +9,7 @@ const sha256 = (path: string) => createHash('sha256').update(readFileSync(path))
 
 describe('public portfolio projection', () => {
   it('keeps the approved identity and flagship order', () => {
-    expect(identity.primaryIdentity).toBe('Software Engineer');
+    expect(identity.primaryIdentity).toBe('Undergraduate Researcher');
     expect(selectedWork.map((record) => record.id)).toEqual([
       'preppie', 'cimax-modernization', 'koba', 'dm2text', 'sendo',
     ]);

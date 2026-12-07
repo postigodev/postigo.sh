@@ -1,16 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DocumentNav from '../../components/DocumentNav.astro';
-import { projectCases, prominentWork, selectedWork } from '../../data/portfolio';
+import { research, projectCases, prominentWork, selectedWork } from '../../data/portfolio';
 
 export const prerender = true;
 
 const caseSlugs = new Set<string>(projectCases.map((project) => project.slug));
 const workGroups = [
-  { title: 'Selected work', records: selectedWork },
+  { title: 'Software & Tools', records: selectedWork },
   { title: 'Additional featured work', records: prominentWork },
 ] as const;
 ---
-<BaseLayout title="Work | Piero Postigo Rocchetti" description="Selected software engineering work.">
-  <main class="document-shell"><DocumentNav /><p>[SELECTED_WORK]</p><h1>Work</h1>{workGroups.map((group) => <section><h2>{group.title}</h2><ol>{group.records.map((record) => <li><h3>{record.name}</h3><p>{record.signal} · {record.status}</p>{record.slug && caseSlugs.has(record.slug) && <a href={`/work/${record.slug}`}>Open case study</a>}</li>)}</ol></section>)}</main>
+<BaseLayout title="Work | Piero Postigo Rocchetti" description="Research, reproducibility and selected software projects.">
+  <main class="document-shell"><DocumentNav /><p>[SELECTED_WORK]</p><h1>Work</h1><section><h2>Research</h2><h3><a href={research.href}>{research.title}</a></h3><p>{research.summary}</p></section>{workGroups.map((group) => <section><h2>{group.title}</h2><ol>{group.records.map((record) => <li><h3>{record.name}</h3><p>{record.signal} · {record.status}</p>{record.slug && caseSlugs.has(record.slug) && <a href={`/work/${record.slug}`}>Open case study</a>}</li>)}</ol></section>)}</main>
 </BaseLayout>

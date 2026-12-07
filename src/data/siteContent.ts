@@ -1,9 +1,11 @@
+import { identity } from './portfolio';
+
 export const resumeContent = {
   eyebrow: '[RESUME]',
   title: 'Resume',
   paragraphs: [
-    'Software Engineer focused on backend and product engineering.',
-    'This route is ready for the reviewed resume artifact.',
+    identity.primaryIdentity + ' · ' + identity.descriptor,
+    identity.thesis,
   ],
 } as const;
 

@@ -4,7 +4,7 @@ import LocationBox from "./LocationBox.astro";
 import NowPlayingWidget from "./NowPlayingWidget";
 import MediaLogWidget from "./MediaLogWidget";
 import SiteModule from "./SiteModule.astro";
-import { identity, projectCases, selectedWork } from "../data/portfolio";
+import { identity, research, projectCases, selectedWork } from "../data/portfolio";
 import { resumeContent } from "../data/siteContent";
 import type { WritingSummary } from "../data/writings";
 import ProjectWindowLayer from "../project-windows/ProjectWindowLayer";
@@ -62,7 +62,7 @@ const {
         <p class="hero-name">{identity.name}</p>
         <p>{identity.descriptor}</p>
         <p>{identity.thesis}</p>
-        <a class="hero-action" href="/work">Explore selected work</a>
+        <a class="hero-action" href={research.href}>{research.title}</a>
         <img
           class="floating-goat"
           src="/images/site/goat-explaining.webp"
@@ -87,7 +87,7 @@ const {
         </span>
       </SiteModule>
 
-      <SiteModule id="projects" title="projects" column="main">
+      <SiteModule id="projects" title="software & tools" column="main">
         <ol class="project-list">
           {
             selectedWork.map((project) => (
@@ -241,7 +241,7 @@ const {
     >
   </div>
   <footer class="site-footer">
-    postigo.sh · {identity.primaryIdentity} · <a href="/privacy">privacy</a> · <a href="/credits">credits</a>
+    postigo.sh · {identity.primaryIdentity} · <a href="https://archive.postigo.sh">Software Engineering Portfolio ↗</a> · <a href="/privacy">privacy</a> · <a href="/credits">credits</a>
   </footer>
 </div>
 <ProjectWindowLayer

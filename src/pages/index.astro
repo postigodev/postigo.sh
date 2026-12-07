@@ -1,4 +1,5 @@
 ---
+import { identity } from '../data/portfolio';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeSurface from '../components/HomeSurface.astro';
 import { getPublishedWritingsOrFallback } from '../data/writings';
@@ -11,7 +12,7 @@ const [writingsLoad, latestLocation] = await Promise.all([
   getLatestLocationOrFallback(),
 ]);
 ---
-<BaseLayout title="Piero Postigo Rocchetti | Software Engineer" description="Backend and product software engineering portfolio.">
+<BaseLayout title={identity.name + " | " + identity.primaryIdentity} description={identity.thesis}>
   <HomeSurface
     writings={writingsLoad.writings}
     writingsAvailable={writingsLoad.available}

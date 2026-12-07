@@ -47,7 +47,7 @@ test('progressively enhances Spotify and GitHub without blocking static identity
   await page.route('**/api/github-activity', (route) => route.fulfill({ json: githubFixture }));
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  await expect(page.getByRole('heading', { name: 'Software Engineer' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Undergraduate Researcher' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Spotify' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Test Track on Spotify/i })).toHaveAttribute('href', playingFixture.spotifyUrl);
   await expect(page.getByAltText('Test Album — Test Artist')).toBeVisible();

@@ -83,9 +83,9 @@ export interface ProjectCase extends WorkRecord {
 
 export const identity = {
   name: 'Piero Postigo Rocchetti',
-  primaryIdentity: 'Software Engineer',
-  descriptor: 'backend + product engineering',
-  thesis: 'I build reliable software for real workflows, from APIs and data models to integrations, automation, and failure-aware product systems.',
+  primaryIdentity: 'Undergraduate Researcher',
+  descriptor: 'Psychology + Computer Science at Knox College',
+  thesis: 'I study how people interpret social cues. I also use code to check whether published findings reproduce.',
   avatarUrl: 'https://avatars.githubusercontent.com/u/247466788?v=4',
   links: {
     github: 'https://github.com/postigodev',
@@ -93,6 +93,12 @@ export const identity = {
     email: 'mailto:ppostigorocchetti@gmail.com',
   },
 } as const satisfies PublicIdentity;
+
+export const research = {
+  title: 'Reproducing Hwang et al. (2026)',
+  summary: 'I reproduced all 27 network motif counts and checked whether the model assigned kinship and distance to the right households.',
+  href: 'https://github.com/postigodev/hwang2026-reproduction',
+} as const;
 
 export const selectedWork: readonly WorkRecord[] = [
   { id: 'preppie', name: 'Preppie', kind: 'professional-experience', signal: 'Product + reliability', status: 'Completed', slug: 'preppie' },
