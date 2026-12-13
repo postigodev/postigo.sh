@@ -1,16 +1,52 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DocumentNav from '../../components/DocumentNav.astro';
-import { research, projectCases, prominentWork, selectedWork } from '../../data/portfolio';
+import {
+  coursework, projectCases, prominentWork, research, researchIntro, selectedWork, softwareIntro,
+} from '../../data/portfolio';
 
 export const prerender = true;
 
 const caseSlugs = new Set<string>(projectCases.map((project) => project.slug));
 const workGroups = [
-  { title: 'Software & Tools', records: selectedWork },
+  { title: 'Research', id: 'research', intro: researchIntro, records: research },
+  { title: 'Software & Tools', intro: softwareIntro, records: selectedWork },
+  { title: 'Computational Coursework', records: coursework },
   { title: 'Additional featured work', records: prominentWork },
-] as const;
+];
 ---
 <BaseLayout title="Work | Piero Postigo Rocchetti" description="Research, reproducibility and selected software projects.">
-  <main class="document-shell"><DocumentNav /><p>[SELECTED_WORK]</p><h1>Work</h1><section><h2>Research</h2><h3><a href={research.href}>{research.title}</a></h3><p>{research.summary}</p></section>{workGroups.map((group) => <section><h2>{group.title}</h2><ol>{group.records.map((record) => <li><h3>{record.name}</h3><p>{record.signal} · {record.status}</p>{record.slug && caseSlugs.has(record.slug) && <a href={`/work/${record.slug}`}>Open case study</a>}</li>)}</ol></section>)}</main>
+  <main class="document-shell">
+    <DocumentNav />
+    <p>[SELECTED_WORK]</p>
+    <h1>Work</h1>
+    {workGroups.map((group) => (
+      <section id={group.id}>
+        <h2>{group.title}</h2>
+        {group.intro && <p>{group.intro}</p>}
+        <ol>
+          {group.records.map((record) => (
+            <li>
+              {'name' in record ? (
+                <Fragment>
+                  <h3>{record.name}</h3>
+                  <p>{record.signal} · {record.status}</p>
+                  {record.slug && caseSlugs.has(record.slug) && <a href={`/work/${record.slug}`}>Open case study</a>}
+                </Fragment>
+              ) : (
+                <Fragment>
+                  <h3>{record.writing ? <a href={record.writing}>{record.title}</a> : record.title}</h3>
+                  <p>{record.metadata}</p>
+                  <p>{record.description}</p>
+                  {record.links?.map((link, index) => (
+                    <Fragment>{index > 0 && ' · '}<a href={link.href}>{link.label}</a></Fragment>
+                  ))}
+                </Fragment>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </main>
 </BaseLayout>

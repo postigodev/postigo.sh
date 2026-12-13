@@ -24,6 +24,8 @@ test('direct DM2Text route presents an artifact-led interaction trace', async ({
   await page.goto('/work/dm2text');
   await expect(page.getByRole('heading', { level: 1, name: 'DM2Text', exact: true })).toBeVisible();
   await expect(page.getByText('Interaction trace')).toBeVisible();
+  await expect(page.locator('a[href="https://chromewebstore.google.com/detail/dm2text/gpedpddbcooaomkehnmpcjjghnbknpbd"]')).toHaveCount(1);
+  await expect(page.locator('[data-evidence-row]').filter({ hasText: 'Chrome Web Store' })).toContainText('Published in the Chrome Web Store');
   const trace = page.locator('[data-artifact-sequence]');
   await expect(trace.locator('[data-sequence-artifact]')).toHaveCount(3);
   await expect(trace.locator('figcaption strong')).toHaveText([
@@ -94,6 +96,13 @@ test('stable writing PDF route rejects unsupported methods explicitly', async ({
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  test('research action navigates to the Work section without scripts', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Explore my research →' }).click();
+    await expect(page).toHaveURL(/\/work#research$/);
+    await expect(page.locator('#research:target')).toBeInViewport();
+  });
+
   test('follows the Projects desktop link to the static Work document', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Projects' }).click();
@@ -123,4 +132,60 @@ test('reduced motion removes transitions', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('/');
   await expect(page.locator('#welcome')).toHaveCSS('transition-duration', '0s');
   await expect(page.locator('.floating-goat')).toHaveCSS('animation-duration', /^(0\.01ms|1e-05s)$/);
+});
+
+test('academic documents keep their hierarchy and ordered research and software links', async ({ page }) => {
+  await page.goto('/about');
+  await expect(page.locator('h1')).toHaveText('Piero Postigo Rocchetti');
+  await expect(page.locator('main h2')).toHaveText(['Research interests', 'Computer Science']);
+  await expect(page.locator('main h3')).toHaveText([
+    'Evolution, culture, and human behavior', 'Social inference and interpersonal relationships',
+    'Identity, status, and social organization',
+  ]);
+
+  await page.goto('/work');
+  await expect(page.locator('h1')).toHaveText('Work');
+  await expect(page.locator('main h2')).toHaveText([
+    'Research', 'Software & Tools', 'Computational Coursework', 'Additional featured work',
+  ]);
+  await expect(page.locator('#research')).toHaveCount(1);
+  await expect(page.locator('#research h3')).toHaveText([
+    'Too Hot to Handle', 'So You Wanted Me to Like You?', 'Hwang et al. (2026) — Reproducibility Audit',
+    'When Does a Person Become a Group?', 'Neutral Community', 'Facial Behavior and Emotion Regulation',
+  ]);
+  await expect(page.locator('#research')).toContainText('Proposed study');
+  await expect(page.locator('#research')).toContainText('Simulated data');
+  await expect(page.locator('#research')).toContainText('AI-assisted');
+  expect(await page.locator('main section a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual([
+    '/writings/too-hot-to-handle',
+    'https://github.com/postigodev/hwang2026-reproduction',
+    'https://github.com/postigodev/hwang2026-reproduction/blob/main/verification/TECHNICAL_REPORT.md',
+    '/writings/when-does-a-person-become-a-group',
+    '/work/preppie', '/work/cimax-modernization', '/work/koba', '/work/dm2text', '/work/sendo',
+    'https://github.com/postigodev/game-search-algorithms', 'https://github.com/postigodev/hilfer-workstation',
+  ]);
+  await expect(page.locator('main section').nth(2).locator('h3')).toHaveText([
+    'Game Search Algorithms', 'G-SPACE / MACRO', 'HILFER Workstation',
+  ]);
+  await expect(page.locator('main section').last().locator('h3')).toHaveText([
+    'Trama', 'Aeris', 'UrbanLens', 'Brumaire', 'VidPeek', 'Tierzo',
+  ]);
+
+  await page.goto('/resume');
+  await expect(page.locator('h1')).toHaveText('Piero Postigo Rocchetti');
+  await expect(page.locator('main h2')).toHaveText([
+    'Education', 'Research Experience', 'Additional Research & Methods Training', 'Professional Experience',
+    'Methods & Technical Skills', 'Honors', 'Leadership & Service', 'Languages',
+  ]);
+  await expect(page.locator('main')).toContainText('Feb–Apr 2026');
+  await expect(page.locator('main')).toContainText('Winter 2024, Winter 2026, Spring 2026, Fall 2026');
+  await expect(page.locator('main')).not.toContainText('I study human social behavior');
+});
+
+test('research link works after closing a direct project window', async ({ page }) => {
+  await page.goto('/work/sendo');
+  await expect(page.locator('[data-project-window-layer]')).toHaveAttribute('data-window-layer-ready', 'true');
+  await page.getByRole('button', { name: 'Close Sendo' }).click();
+  await page.getByRole('link', { name: 'Explore my research →' }).click();
+  await expect(page.locator('#research:target')).toBeInViewport();
 });

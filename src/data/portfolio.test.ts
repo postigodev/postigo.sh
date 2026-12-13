@@ -18,8 +18,8 @@ describe('public portfolio projection', () => {
   });
 
   it('keeps the approved additional featured Work records prominent and truthfully labeled', () => {
-    expect(prominentWork.map((record) => record.id)).toEqual(['trama', 'aeris', 'urbanlens', 'brumaire']);
-    expect(prominentWork.map((record) => record.status)).toEqual(['Unreleased', 'Hackathon project', 'Hackathon prototype', 'Prototype-stage']);
+    expect(prominentWork.map((record) => record.id)).toEqual(['trama', 'aeris', 'urbanlens', 'brumaire', 'vidpeek', 'tierzo']);
+    expect(prominentWork.map((record) => record.status)).toEqual(['Unreleased', 'Hackathon project · Best Data Insight (team award)', 'Hackathon prototype', 'Prototype-stage', 'Node.js library', 'Artifact and data management']);
     expect(prominentWork.every((record) => record.slug === undefined)).toBe(true);
   });
 
@@ -65,7 +65,7 @@ describe('public portfolio projection', () => {
 
     expect(dm2text).toMatchObject({
       layout: 'artifact-led',
-      status: 'Shipped on GitHub',
+      status: 'Published in the Chrome Web Store',
       ownership: 'Solo project',
       artifactSequence: { label: 'Interaction trace' },
     });
@@ -86,7 +86,8 @@ describe('public portfolio projection', () => {
       expect.objectContaining({ href: expect.stringContaining('/src/collection/session.ts') }),
       expect.objectContaining({ href: 'https://dm2text.postigo.sh/privacy' }),
     ]));
-    expect(JSON.stringify(dm2text)).not.toMatch(/chrome web store/i);
+    expect(dm2text?.artifacts.filter((artifact) => artifact.href === 'https://chromewebstore.google.com/detail/dm2text/gpedpddbcooaomkehnmpcjjghnbknpbd')).toHaveLength(1);
+    expect(selectedWork.find((record) => record.slug === 'dm2text')?.status).toBe(dm2text?.status);
   });
 
   it('pins the approved DM2Text source snapshot and anonymized fixture', () => {

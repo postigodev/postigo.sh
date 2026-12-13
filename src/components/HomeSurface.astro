@@ -4,8 +4,8 @@ import LocationBox from "./LocationBox.astro";
 import NowPlayingWidget from "./NowPlayingWidget";
 import MediaLogWidget from "./MediaLogWidget";
 import SiteModule from "./SiteModule.astro";
-import { identity, research, projectCases, selectedWork } from "../data/portfolio";
-import { resumeContent } from "../data/siteContent";
+import { identity, heroAction, projectCases, selectedWork } from "../data/portfolio";
+import { homeNote, resumeContent } from "../data/siteContent";
 import type { WritingSummary } from "../data/writings";
 import ProjectWindowLayer from "../project-windows/ProjectWindowLayer";
 import type { StoredLocation } from "../location/service";
@@ -62,7 +62,7 @@ const {
         <p class="hero-name">{identity.name}</p>
         <p>{identity.descriptor}</p>
         <p>{identity.thesis}</p>
-        <a class="hero-action" href={research.href}>{research.title}</a>
+        <a class="hero-action" href={heroAction.href}>{heroAction.label}</a>
         <img
           class="floating-goat"
           src="/images/site/goat-explaining.webp"
@@ -191,7 +191,7 @@ const {
       </SiteModule>
 
       <SiteModule id="note-box" title="note" column="left"
-        ><p>{identity.thesis}</p></SiteModule
+        ><p>{homeNote}</p></SiteModule
       >
 
       <SiteModule id="links-box" title="links" column="left">

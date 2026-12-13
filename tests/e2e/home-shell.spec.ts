@@ -25,7 +25,11 @@ test('renders the preview-native twelve-module homepage without the desktop shel
   await expect(page.getByRole('heading', { level: 1, name: 'Undergraduate Researcher' })).toBeVisible();
   await expect(page.locator('[data-home-surface] h1')).toHaveCount(1);
   await expect(page.locator('.site-footer a[href="https://archive.postigo.sh"]')).toBeVisible();
-  await expect(page.locator('#welcome .hero-action')).toHaveAttribute('href', 'https://github.com/postigodev/hwang2026-reproduction');
+  await expect(page.locator('#welcome .hero-action')).toHaveAttribute('href', '/work#research');
+  await expect(page.locator('#welcome .hero-action')).toHaveText('Explore my research →');
+  await expect(page.locator('#note-box p')).toHaveText('Currently working on my senior research in psychology and preparing for graduate school.');
+  await expect(page.locator('#welcome')).not.toContainText('Currently working on my senior research in psychology and preparing for graduate school.');
+  await expect(page.locator('#resume-box strong')).toHaveText('Undergraduate Researcher · Psychology + Computer Science at Knox College');
   await expect(page.locator('html')).toHaveCSS('font-family', /Tahoma/);
 });
 
@@ -66,7 +70,7 @@ test('exposes one semantic ticker message to assistive technology', async ({ pag
 
   const accessibleTicker = page.locator('p.ticker-window .sr-only');
   await expect(accessibleTicker).toContainText('Undergraduate Researcher');
-  await expect(accessibleTicker).toContainText('I study how people interpret social cues');
+  await expect(accessibleTicker).toContainText('I study human social behavior through psychology, evolution, and social organization, using computational tools to support my research.');
   await expect(page.locator('.ticker-window')).not.toHaveAttribute('aria-label');
 });
 

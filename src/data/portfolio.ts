@@ -85,7 +85,7 @@ export const identity = {
   name: 'Piero Postigo Rocchetti',
   primaryIdentity: 'Undergraduate Researcher',
   descriptor: 'Psychology + Computer Science at Knox College',
-  thesis: 'I study how people interpret social cues. I also use code to check whether published findings reproduce.',
+  thesis: 'I study human social behavior through psychology, evolution, and social organization, using computational tools to support my research.',
   avatarUrl: 'https://avatars.githubusercontent.com/u/247466788?v=4',
   links: {
     github: 'https://github.com/postigodev',
@@ -94,25 +94,99 @@ export const identity = {
   },
 } as const satisfies PublicIdentity;
 
-export const research = {
-  title: 'Reproducing Hwang et al. (2026)',
-  summary: 'I reproduced all 27 network motif counts and checked whether the model assigned kinship and distance to the right households.',
-  href: 'https://github.com/postigodev/hwang2026-reproduction',
-} as const;
+export const heroAction = { label: 'Explore my research →', href: '/work#research' } as const;
+
+export interface WorkEntry {
+  title: string;
+  metadata: string;
+  description: string;
+  writing?: string;
+  links?: readonly { label: string; href: string }[];
+}
+
+export const researchIntro = 'My research explores human social behavior through experimental, observational, and computational approaches.';
+export const research: readonly WorkEntry[] = [
+  {
+    title: 'Too Hot to Handle',
+    writing: '/writings/too-hot-to-handle',
+    metadata: 'Experimental research · 2026 · Collaborative course study',
+    description: 'Investigating whether spicy food choices influence perceptions of physical formidability, risk-taking, and pain tolerance.',
+  },
+  {
+    title: 'So You Wanted Me to Like You?',
+    metadata: 'Senior research · Ongoing · Proposed study',
+    description: 'Examining how conversational context shapes the romantic value of reported third-party interest.',
+  },
+  {
+    title: 'Hwang et al. (2026) — Reproducibility Audit',
+    metadata: 'Computational reproducibility · 2026',
+    description: 'An AI-assisted audit of network motif reproduction, covariate alignment, and statistical sensitivity in multilayer social networks.',
+    links: [
+      { label: 'Reproducibility repository', href: 'https://github.com/postigodev/hwang2026-reproduction' },
+      { label: 'Technical report', href: 'https://github.com/postigodev/hwang2026-reproduction/blob/main/verification/TECHNICAL_REPORT.md' },
+    ],
+  },
+  {
+    title: 'When Does a Person Become a Group?',
+    writing: '/writings/when-does-a-person-become-a-group',
+    metadata: 'Research proposal · 2025 · Simulated data',
+    description: 'A hypothetical experimental design exploring how group visibility and individual prestige influence social recognition.',
+  },
+  {
+    title: 'Neutral Community',
+    metadata: 'Ethnographic coursework · 2026',
+    description: 'Observational research on spatial organization, informal norms, and civic belonging at the Galesburg Public Library.',
+  },
+  {
+    title: 'Facial Behavior and Emotion Regulation',
+    metadata: 'Research assistantship · 2026',
+    description: 'EMFACS-based behavioral coding and data preparation for research on emotion regulation.',
+  },
+];
+
+export const coursework: readonly WorkEntry[] = [
+  {
+    title: 'Game Search Algorithms',
+    metadata: 'Computational coursework',
+    description: 'Implemented Minimax, Monte Carlo Tree Search, and a partially observable Wumpus World environment in Python.',
+    links: [
+      { label: 'Source code', href: 'https://github.com/postigodev/game-search-algorithms' },
+    ],
+  },
+  {
+    title: 'G-SPACE / MACRO',
+    metadata: 'Team course project',
+    description: 'Team-developed astronomical image metadata search and retrieval platform.',
+  },
+  {
+    title: 'HILFER Workstation',
+    metadata: 'Collaborative interactive design prototype',
+    description: 'An interactive fictional records-comparison system for tracing evidence and revising an institutional report.',
+    links: [
+      { label: 'Project repository', href: 'https://github.com/postigodev/hilfer-workstation' },
+    ],
+  },
+];
+
+export const softwareIntro = 'I build software with an interest in reliable systems, information processing, and tools that support research.';
+const dm2textStatus = 'Published in the Chrome Web Store';
+const dm2textStore = 'https://chromewebstore.google.com/detail/dm2text/gpedpddbcooaomkehnmpcjjghnbknpbd';
 
 export const selectedWork: readonly WorkRecord[] = [
   { id: 'preppie', name: 'Preppie', kind: 'professional-experience', signal: 'Product + reliability', status: 'Completed', slug: 'preppie' },
   { id: 'cimax-modernization', name: 'Cimax Modernization', kind: 'project', signal: 'Backend modernization', status: 'Shipped public repository', slug: 'cimax-modernization' },
   { id: 'koba', name: 'Koba', kind: 'project', signal: 'Developer tooling', status: 'Shipped', slug: 'koba' },
-  { id: 'dm2text', name: 'DM2Text', kind: 'project', signal: 'Browser product', status: 'Shipped on GitHub', slug: 'dm2text' },
+  { id: 'dm2text', name: 'DM2Text', kind: 'project', signal: 'Browser product', status: dm2textStatus, slug: 'dm2text' },
   { id: 'sendo', name: 'Sendo', kind: 'project', signal: 'Rust desktop + integrations', status: 'Shipped', slug: 'sendo' },
 ];
 
 export const prominentWork: readonly WorkRecord[] = [
   { id: 'trama', name: 'Trama', kind: 'project', signal: 'Backend + state modeling', status: 'Unreleased' },
-  { id: 'aeris', name: 'Aeris', kind: 'project', signal: 'Applied AI + backend', status: 'Hackathon project' },
+  { id: 'aeris', name: 'Aeris', kind: 'project', signal: 'Applied AI + backend', status: 'Hackathon project · Best Data Insight (team award)' },
   { id: 'urbanlens', name: 'UrbanLens', kind: 'project', signal: 'Applied AI + geospatial', status: 'Hackathon prototype' },
   { id: 'brumaire', name: 'Brumaire', kind: 'project', signal: 'Browser/media engineering', status: 'Prototype-stage' },
+  { id: 'vidpeek', name: 'VidPeek', kind: 'project', signal: 'Video processing + media metadata', status: 'Node.js library' },
+  { id: 'tierzo', name: 'Tierzo', kind: 'project', signal: 'Software project', status: 'Artifact and data management' },
 ];
 
 export const homeProjectPreviews = [
@@ -309,7 +383,7 @@ export const projectCases = [
     name: 'DM2Text',
     kind: 'project',
     signal: 'Browser product',
-    status: 'Shipped on GitHub',
+    status: dm2textStatus,
     slug: 'dm2text',
     layout: 'artifact-led',
     contextLabel: 'Shipped browser product',
@@ -349,7 +423,7 @@ export const projectCases = [
           '119 automated tests passed at the 2026-08-13 refresh.',
           'Production size budgets reported 36,227 bytes of JavaScript and a 24,754-byte packaged extension ZIP.',
         ],
-        artifactIds: ['dm2text-privacy', 'dm2text-release', 'dm2text-ci', 'dm2text-budgets'],
+        artifactIds: ['dm2text-privacy', 'dm2text-store', 'dm2text-release', 'dm2text-ci', 'dm2text-budgets'],
       },
     ],
     evidenceRefs: [
@@ -367,6 +441,7 @@ export const projectCases = [
       { id: 'dm2text-transcript-example', kind: 'anonymized-example', label: 'Anonymized output example', href: '/images/dm2text/transcript-example.svg', imageAlt: 'An anonymized DM2Text clipboard transcript with fictional participants', evidenceRef: 'EV_DM2TEXT_TRANSCRIPT_FORMAT_DOCS', caption: 'A constructed example of the documented local clipboard format—not a real conversation screenshot.' },
       { id: 'dm2text-session-source', kind: 'source', label: 'Anchor-bounded collection loop', href: 'https://github.com/postigodev/dm2text/blob/main/src/collection/session.ts', evidenceRef: 'EV_DM2TEXT_VIRTUALIZED_DOM_SOURCE', caption: 'The public implementation merges changing windows, retains anchorKey, and selects the requested range with selectEndingAt.', external: true, status: 'Public source', category: 'State / identity' },
       { id: 'dm2text-privacy', kind: 'source', label: 'DM2Text privacy boundary', href: 'https://dm2text.postigo.sh/privacy', evidenceRef: 'EV_DM2TEXT_LOCAL_ONLY_BOUNDARY', caption: 'Public policy for DM2Text’s own handling of captured message content.', external: true, status: 'Public policy', category: 'Privacy' },
+      { id: 'dm2text-store', kind: 'release', label: 'Chrome Web Store', href: dm2textStore, evidenceRef: dm2textStore, caption: dm2textStatus, external: true, status: dm2textStatus },
       { id: 'dm2text-release', kind: 'release', label: 'DM2Text v0.1.1 release', href: 'https://github.com/postigodev/dm2text/releases/tag/v0.1.1', evidenceRef: 'EV_DM2TEXT_RELEASE_011', caption: 'The current audited GitHub release and manual distribution artifact.', external: true, status: 'Released', category: 'Distribution' },
       { id: 'dm2text-ci', kind: 'source', label: 'CI verification workflow', href: 'https://github.com/postigodev/dm2text/blob/main/.github/workflows/ci.yml', evidenceRef: 'EV_DM2TEXT_CI_119_TESTS', caption: 'Automated tests and size-budget checks for the audited source snapshot.', external: true, status: 'Public source', category: 'Verification' },
       { id: 'dm2text-budgets', kind: 'source', label: 'Production size budgets', href: 'https://github.com/postigodev/dm2text/blob/main/scripts/check-budgets.mjs', evidenceRef: 'EV_DM2TEXT_BUILD_SIZE_SNAPSHOT', caption: 'The public script enforcing JavaScript and packaged-extension limits.', external: true, status: 'Public source', category: 'Bundle discipline' },

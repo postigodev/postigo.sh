@@ -5,4 +5,28 @@ import { resumeContent } from '../data/siteContent';
 
 export const prerender = true;
 ---
-<BaseLayout title="Resume | Piero Postigo Rocchetti" description="Resume for Piero Postigo Rocchetti."><main class="document-shell"><DocumentNav /><p>{resumeContent.eyebrow}</p><h1>{resumeContent.title}</h1>{resumeContent.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</main></BaseLayout>
+<BaseLayout title="Resume | Piero Postigo Rocchetti" description="Resume for Piero Postigo Rocchetti.">
+  <main class="document-shell">
+    <DocumentNav />
+    <p>{resumeContent.eyebrow}</p>
+    <h1>{resumeContent.title}</h1>
+    <p>{resumeContent.subtitle}</p>
+    {resumeContent.sections.map((section) => (
+      <section>
+        <h2>{section.title}</h2>
+        {section.entries.map((entry) => (
+          <Fragment>
+            <h3>{entry.title}</h3>
+            {entry.metadata && <p>{entry.metadata}</p>}
+            {entry.description && <p>{entry.description}</p>}
+            {entry.detail && <p>{entry.detail}</p>}
+          </Fragment>
+        ))}
+      </section>
+    ))}
+    <section>
+      <h2>Languages</h2>
+      <ul>{resumeContent.languages.map((language) => <li>{language}</li>)}</ul>
+    </section>
+  </main>
+</BaseLayout>
